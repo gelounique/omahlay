@@ -1,0 +1,39 @@
+/* OMAH LAY – Song-Stage: Goldene Stunde. Warmer Glow hinter dem Titel, aufsteigender Goldstaub, Glanz-Schimmer nur auf den Buchstaben, drehender „Official Video“-Badge */
+.sl-stage{--acc:#ffc800;--acc-rgb:255,200,0}
+.sl-eb{color:var(--acc)}
+.ol-haze{position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(60% 48% at 50% 46%,rgba(255,190,0,.22),transparent 70%),
+  radial-gradient(90% 40% at 50% 112%,rgba(255,170,0,.20),transparent 70%);
+  mix-blend-mode:screen;opacity:0;transition:opacity 2s ease .3s}
+.sl-stage.in .ol-haze{opacity:1;animation:olBreath 7s ease-in-out 2s infinite}
+@keyframes olBreath{0%,100%{opacity:1}50%{opacity:.62}}
+.ol-dust{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 2s ease .6s}
+.sl-stage.in .ol-dust{opacity:1}
+
+.sl-title-img{position:relative;perspective:1200px;transform:rotateX(calc(var(--ly,0)*-5deg)) rotateY(calc(var(--lx,0)*7deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.sl-title-img img{position:relative;filter:drop-shadow(0 0 46px rgba(255,190,0,.34)) drop-shadow(0 22px 40px rgba(0,0,0,.8));
+  opacity:0}
+.sl-stage.in .sl-title-img img{animation:olIn 1.5s cubic-bezier(.2,.8,.2,1) .3s both,olFloat 6s ease-in-out 2s infinite}
+@keyframes olIn{from{opacity:0;transform:translateY(34px) scale(1.06)}to{opacity:1;transform:none}}
+@keyframes olFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.sl-title-img::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.95) 50%,transparent 62%) 160% 0/260% 100% no-repeat;
+  -webkit-mask:url(/a/title.webp) center/contain no-repeat;mask:url(/a/title.webp) center/contain no-repeat;mix-blend-mode:soft-light;opacity:0}
+.sl-stage.in .sl-title-img::after{animation:olShine 5.2s cubic-bezier(.5,0,.3,1) 2.2s infinite}
+@keyframes olShine{0%{background-position:160% 0;opacity:1}38%,100%{background-position:-60% 0;opacity:1}}
+
+.ol-badge{position:absolute;right:clamp(14px,3vw,40px);bottom:clamp(76px,9vh,104px);width:clamp(84px,9vw,124px);aspect-ratio:1;z-index:3;color:var(--acc);display:block;opacity:0;transform:scale(.7) rotate(-20deg);transition:opacity .8s ease 1.2s,transform 1s cubic-bezier(.2,.8,.2,1) 1.2s}
+.sl-stage.in .ol-badge{opacity:1;transform:none}
+.ol-badge svg{width:100%;height:100%;overflow:visible}
+.ol-badge text{font:700 13px/1 var(--f);letter-spacing:0;fill:currentColor}
+.ol-spin{transform-origin:100px 100px;animation:olSpin 16s linear infinite}
+@keyframes olSpin{to{transform:rotate(360deg)}}
+.ol-disc{fill:var(--acc);transition:transform .4s cubic-bezier(.2,.8,.2,1);transform-origin:100px 100px}
+.ol-play{fill:#050506}
+.ol-badge:hover .ol-disc{transform:scale(1.14)}
+@media (max-width:719px){.ol-badge{bottom:clamp(64px,10vh,90px);width:84px}}
+@media (prefers-reduced-motion:reduce){
+  .sl-title-img img{opacity:1!important;animation:none!important}
+  .sl-title-img::after,.ol-spin,.ol-haze{animation:none!important}
+  .ol-badge{transition:none!important}
+}

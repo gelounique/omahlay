@@ -1,0 +1,58 @@
+{
+  "slug": "omahlay",
+  "domain": "omahlay.uniquebaby.de",
+  "aliases": [],
+  "title": "OMAH LAY",
+  "artists": [
+    "unique"
+  ],
+  "status": "live",
+  "eyebrow": "Jetzt streamen",
+  "releaseDate": null,
+  "description": "OMAH LAY von unique – jetzt streamen und das offizielle Musikvideo ansehen.",
+  "accent": "#ffc800",
+  "cover": null,
+  "titleImage": "title.webp",
+  "titleSize": [
+    2000,
+    799
+  ],
+  "background": {
+    "type": "youtube",
+    "id": "eHY_uJKNNXE",
+    "poster": "poster.jpg"
+  },
+  "og": {
+    "bgImage": "poster.jpg"
+  },
+  "platforms": [
+    {
+      "id": "spotify",
+      "url": "https://open.spotify.com/track/1CczfnKKzSfc7XjZJZF0um"
+    },
+    {
+      "id": "youtube",
+      "url": "https://www.youtube.com/watch?v=eHY_uJKNNXE"
+    },
+    {
+      "id": "youtube-music",
+      "url": "https://music.youtube.com/watch?v=eHY_uJKNNXE"
+    },
+    {
+      "id": "apple-music",
+      "url": ""
+    },
+    {
+      "id": "deezer",
+      "url": ""
+    },
+    {
+      "id": "tidal",
+      "url": ""
+    },
+    {
+      "id": "amazon-music",
+      "url": ""
+    }
+  ]
+}
